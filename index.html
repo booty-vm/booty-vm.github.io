@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booty: coming soon</title>
+<meta name="description" content="Booty, a userland virtual machine. Coming soon.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://bootyvm.com/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Booty">
+<meta property="og:title" content="Booty: coming soon">
+<meta property="og:description" content="A userland virtual machine.">
+<meta property="og:url" content="https://bootyvm.com/">
+<meta property="og:image" content="https://bootyvm.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open treasure chest full of app icons, with a brass plate that says Booty">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/TradeWinds-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face {
+  font-family: "Trade Winds";
+  src: url("/fonts/TradeWinds-Regular.ttf") format("truetype");
+  font-display: block;
+}
+:root {
+  --ground: #F3F6F9;
+  --letters: #2A170B;
+  --line: #5F3D20;
+  --trail: #A3302A;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #080A0E;
+    --letters: #F6EACB;
+    --line: #E6CF9C;
+    --trail: #C9463E;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--ground);
+  color: var(--letters);
+  overflow-x: hidden;
+}
+main {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5vh 24px 7vh;
+  text-align: center;
+}
+.chest {
+  position: relative;
+  display: block;
+  width: min(80vw, 58vh, 600px);
+  height: auto;
+}
+h1 {
+  position: relative;
+  margin-top: 3.5vh;
+  font: 400 clamp(2.75rem, 1.6rem + 5vw, 5.25rem)/1 "Trade Winds", Georgia, serif;
+}
+p {
+  position: relative;
+  margin-top: 1rem;
+  font: 1.1875rem/1.5 Georgia, "Times New Roman", serif;
+  color: var(--line);
+}
+/* The way to the treasure, from the edge of the page to the chest. */
+.trail {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: calc(50% - min(40vw, 29vh, 300px) + 14px);
+  height: 46vh;
+  transform: translateY(-14vh);
+  overflow: visible;
+  animation: walk 2.2s cubic-bezier(.45, .05, .4, 1) .3s backwards;
+}
+.trail path {
+  fill: none;
+  stroke: var(--trail);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 19;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes walk { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px); } }
+@media (max-width: 760px), (max-height: 560px) { .trail { display: none; } }
+@media (prefers-reduced-motion: reduce) { .trail { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <svg class="trail" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-10 372C70 392 128 330 118 262S196 150 262 196 340 214 400 132"/>
+  </svg>
+  <img class="chest" src="/chest-1200.webp" srcset="/chest-640.webp 640w, /chest-1200.webp 1200w"
+       sizes="(max-width: 750px) 80vw, 600px" width="1200" height="1085" fetchpriority="high"
+       alt="An open treasure chest full of app icons, with a brass plate that says Booty">
+  <h1>Coming soon</h1>
+  <p>Booty is a userland virtual machine.</p>
+</main>
+</body>
+</html>

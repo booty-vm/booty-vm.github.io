@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found: Booty</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/TradeWinds-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face {
+  font-family: "Trade Winds";
+  src: url("/fonts/TradeWinds-Regular.ttf") format("truetype");
+  font-display: block;
+}
+:root {
+  --ground: #F3F6F9;
+  --letters: #2A170B;
+  --line: #5F3D20;
+  --trail: #A3302A;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #080A0E;
+    --letters: #F6EACB;
+    --line: #E6CF9C;
+    --trail: #C9463E;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--ground);
+  color: var(--letters);
+  overflow-x: hidden;
+}
+main {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5vh 24px 7vh;
+  text-align: center;
+}
+.chest {
+  position: relative;
+  display: block;
+  width: min(80vw, 58vh, 600px);
+  height: auto;
+}
+h1 {
+  position: relative;
+  margin-top: 3.5vh;
+  font: 400 clamp(2.75rem, 1.6rem + 5vw, 5.25rem)/1 "Trade Winds", Georgia, serif;
+}
+p a { color: inherit; }
+p {
+  position: relative;
+  margin-top: 1rem;
+  font: 1.1875rem/1.5 Georgia, "Times New Roman", serif;
+  color: var(--line);
+}
+</style>
+</head>
+<body>
+<main>
+  <img class="chest" src="/chest-1200.webp" srcset="/chest-640.webp 640w, /chest-1200.webp 1200w"
+       sizes="(max-width: 750px) 80vw, 600px" width="1200" height="1085" fetchpriority="high"
+       alt="An open treasure chest full of app icons, with a brass plate that says Booty">
+  <h1>Nothing buried here</h1>
+  <p><a href="/">Go to the start page</a></p>
+</main>
+</body>
+</html>
